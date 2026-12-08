@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study: Sign-ups up 62% while the list shrank · Michelle Sencil</title>
+<meta name="description" content="How promo emails for a free 3-day trading challenge grew sign-ups 62% in five months from a list that shrank 22%.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+/* Same system as the portfolio: white paper, near-black ink, one hot red. League Gothic headlines, Avenir body. */
+:root{color-scheme:light;--ink:#0e0d0d;--paper:#fff;--off:#f3f1ee;--red:#d42a20;--grey:#6b6563;--line:#e2dedb}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Avenir,"Avenir Next","Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:max(5vw,18px)}
+.scene{padding-block:clamp(70px,9vw,130px)}
+h1,h2,h3{margin:0;font-weight:400;line-height:.95;text-wrap:balance}
+h1,h2,.big{font-family:"League Gothic",Impact,"Arial Narrow",sans-serif;text-transform:uppercase}
+h1{font-size:clamp(66px,10vw,150px)}
+h2{font-size:clamp(46px,6.4vw,92px);margin-bottom:22px}
+h3{font-weight:800;font-size:20px;line-height:1.25;margin-bottom:6px}
+em{font-style:normal;color:var(--red)}
+p{margin:0 0 1em}
+.label{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.lead{font-size:clamp(18px,1.7vw,22px);max-width:34em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 26px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:#b31f17}
+.btn.ghost{box-shadow:inset 0 0 0 2px currentColor}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.js [data-reveal]{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js [data-reveal].in{opacity:1;transform:none}
+.js [data-reveal="2"]{transition-delay:.12s}.js [data-reveal="3"]{transition-delay:.24s}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
+.logo{font-family:"League Gothic",Impact,sans-serif;font-size:30px;text-transform:uppercase;text-decoration:none;line-height:1}
+.logo span{color:var(--red)}
+.back{font-weight:800;font-size:14px;text-decoration:none;border-radius:999px;padding:8px 16px;box-shadow:inset 0 0 0 2px var(--ink)}
+.back:hover{background:var(--ink);color:#fff}
+
+/* hero */
+.hero{padding-block:clamp(50px,7vw,100px) clamp(40px,5vw,70px)}
+.hero .label{color:var(--red);margin-bottom:18px}
+.hero h1{margin-bottom:26px}
+.hero .lead{color:var(--grey)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.meta span{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--ink);border-radius:999px;padding:5px 12px}
+
+/* stat strip */
+.stats{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.stats::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0000 0 46px,#ffffff10 46px 48px);pointer-events:none}
+.stat-grid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding-block:clamp(34px,4vw,56px)}
+.stat{padding:6px clamp(12px,2vw,28px);border-left:2px solid #ffffff55}
+.stat:first-child{border-left:0;padding-left:0}
+.stat .big{display:block;font-size:clamp(64px,8vw,120px);line-height:.85;margin-bottom:10px}
+.stat b{display:block;font-size:16px;line-height:1.3}
+.stat small{display:block;font-size:13px;color:#ffd6d2;margin-top:4px}
+
+/* problem */
+.dark{background:#0b0a0a;color:#fff}
+.dark .lead{color:#cfc9c6}
+.prob{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,70px);align-items:center}
+.crowd{display:grid;grid-template-columns:repeat(20,1fr);gap:6px}
+.crowd i{aspect-ratio:1;border-radius:50%;background:#2b2828;transition:background .3s}
+.crowd i.on{background:var(--red);box-shadow:0 0 14px #ff2a1a99}
+.crowd-cap{margin-top:16px;font-size:15px;color:#bdb6b3}
+.crowd-cap b{color:#fff;font-family:"League Gothic",Impact,sans-serif;font-weight:400;font-size:44px;line-height:1;display:block}
+.turn{margin-top:clamp(40px,5vw,60px);border-top:1px solid #ffffff2b;padding-top:28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.turn .big{font-size:clamp(54px,6vw,86px);color:var(--red);line-height:.85}
+.turn p{margin:0;font-size:clamp(17px,1.5vw,20px);color:#e6e1de;max-width:40em}
+
+/* method */
+.jobs{list-style:none;margin:clamp(30px,4vw,50px) 0 0;padding:0;display:grid;gap:14px}
+.job{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,.8fr);gap:22px;align-items:center;background:#fff;border:2px solid var(--ink);padding:20px 24px;box-shadow:6px 6px 0 var(--ink);transition:transform .25s,box-shadow .25s}
+.job:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--red)}
+.job .n{font-family:"League Gothic",Impact,sans-serif;font-size:58px;line-height:.8;color:var(--red)}
+.job p{margin:0;color:var(--grey);font-size:15px}
+.job .proof{font-weight:800;font-size:15px;border-left:4px solid var(--red);padding-left:14px}
+.job .proof b{display:block;font-family:"League Gothic",Impact,sans-serif;font-weight:400;font-size:34px;line-height:1}
+
+/* charts */
+.off{background:var(--off)}
+.multi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,44px)}
+.mini{background:#fff;padding:20px 20px 16px;box-shadow:0 20px 40px -30px #0007}
+.mini h3{font-size:15px;margin:0}
+.mini .sub{font-size:12px;color:var(--grey);margin-bottom:14px}
+.bars3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end;height:170px;border-bottom:2px solid var(--ink)}
+.bars3 div{position:relative;height:var(--h);background:#e9b3ae;transform-origin:bottom;transform:scaleY(0);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.bars3 div:last-child{background:var(--red)}
+.bars3 div span{position:absolute;bottom:100%;left:50%;translate:-50% -4px;font-size:13px;font-weight:800;white-space:nowrap;opacity:0;transition:opacity .4s .8s}
+.in .bars3 div{transform:none}.in .bars3 div span{opacity:1}
+.in .bars3 div:nth-child(2){transition-delay:.15s}.in .bars3 div:nth-child(3){transition-delay:.3s}
+.xl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px;font-size:12px;font-weight:700;color:var(--grey);text-align:center}
+.mini .up{margin-top:12px;font-size:13px;font-weight:800;color:var(--red)}
+.note{font-size:13px;color:var(--grey);margin-top:16px;max-width:50em}
+
+/* what worked */
+.worked{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:start}
+.dots-pair{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.dots h3{font-size:15px}
+.grid100{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:10px 0}
+.grid100 i{aspect-ratio:1;border-radius:50%;background:var(--line);transition:background .25s}
+.grid100 i.on{background:var(--red)}
+.dots .big{font-size:48px;line-height:1}
+.dots small{display:block;font-size:13px;color:var(--grey)}
+.wins{list-style:none;margin:0;padding:0}
+.wins li{border-top:2px solid var(--ink);padding:16px 0}
+.wins li b{display:block;font-family:"League Gothic",Impact,sans-serif;font-weight:400;font-size:clamp(30px,3vw,40px);line-height:1;text-transform:uppercase;margin-bottom:6px}
+.wins li b em{color:var(--red)}
+.wins p{margin:0;color:var(--grey);font-size:15px}
+
+/* before / after */
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.ba .side{background:#161414;border:1px solid #2c2a2a;border-radius:14px;padding:18px}
+.ba .side.after{border-color:var(--red);box-shadow:0 30px 60px -30px #d42a2099}
+.ba .tag{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#9b9592;margin-bottom:12px}
+.ba .after .tag{color:#ff8077}
+.ba .crowd{grid-template-columns:repeat(10,1fr);gap:4px}
+.ba ul{list-style:none;margin:14px 0 0;padding:0}
+.ba li{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #ffffff1f;padding:8px 0;font-size:13px;color:#bdb6b3}
+.ba li b{color:#fff;text-align:right}
+.ba .after li b{color:#ff8077}
+
+/* receipts */
+.receipts{list-style:none;margin:clamp(30px,4vw,50px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(30px,5vw,70px)}
+.receipts li{border-top:3px solid var(--ink);padding:18px 0 30px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:22px;align-items:start}
+.receipts .big{grid-row:span 2;font-size:clamp(84px,10vw,150px);line-height:.8;color:var(--red);min-width:1.6ch}
+.receipts b{font-size:clamp(20px,1.8vw,24px);line-height:1.2;padding-top:6px}
+.receipts li>span:last-child{color:var(--grey);font-size:15px;margin-top:6px}
+
+/* next */
+.next{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.next li{counter-increment:n;background:#161414;color:#fff;border-left:5px solid var(--red);padding:18px 20px 18px 64px;position:relative;box-shadow:0 20px 40px -30px #0007}
+.next li::before{content:counter(n,decimal-leading-zero);position:absolute;left:18px;top:14px;font-family:"League Gothic",Impact,sans-serif;font-size:34px;line-height:1;color:var(--red)}
+.next li b{display:block}
+.next li span{color:#bdb6b3;font-size:15px}
+.fine{margin-top:28px;border:2px dashed #ffffff40;border-radius:12px;padding:16px 20px;font-size:15px;color:#cfc9c6;max-width:52em}
+.fine b{color:#fff}
+.hero .btns{margin-top:30px}
+
+/* end */
+.end{background:var(--red);color:#fff;text-align:center}
+.end h2{margin-bottom:16px}.end h2 em{color:var(--ink)}
+.end .lead{margin:0 auto 28px;color:#ffe3e0}
+.end .btns{justify-content:center}
+.end .btn.red{background:#fff;color:var(--red)}
+.end .sig{width:170px;margin:30px auto 0;filter:invert(1) brightness(2)}
+.src{font-size:12px;color:var(--grey);padding-block:22px;text-align:center}
+
+@media(max-width:900px){
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+  .stat:nth-child(3){border-left:0;padding-left:0}
+  .prob,.worked,.honest{grid-template-columns:minmax(0,1fr)}
+  .multi{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .job{grid-template-columns:54px minmax(0,1fr)}.job .proof{grid-column:2}
+  .next{grid-template-columns:minmax(0,1fr)}
+  .receipts{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){
+  .multi{grid-template-columns:minmax(0,1fr)}
+  .crowd{gap:4px}
+  .turn{grid-template-columns:minmax(0,1fr)}
+  .logo{font-size:24px}
+  .bk-l{display:none}
+  .bars3{height:110px}
+  .ba{gap:10px}.ba .side{padding:12px}
+  .ba li{flex-direction:column;gap:0;font-size:12px}.ba li b{text-align:left;font-size:14px}
+  .receipts li{column-gap:14px;padding-bottom:22px}
+  .receipts .big{font-size:76px;min-width:1.3ch}
+  .receipts b{font-size:18px;padding-top:2px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js [data-reveal]{opacity:1;transform:none;transition:none}
+  .bars3 div{transform:none;transition:none}.bars3 div span{opacity:1;transition:none}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="index.html">Michelle Sencil<span>.</span></a>
+    <a class="back" href="index.html#work">← Back<span class="bk-l"> to the portfolio</span></a>
+  </div>
+</nav>
+
+<main>
+<header class="wrap hero">
+  <p class="label" data-reveal>Case study · Email marketing</p>
+  <h1 data-reveal="2">Sign-ups up 62%. <em>While the list shrank.</em></h1>
+  <p class="lead" data-reveal="3">An online trading education company was emailing 80,000 people about its free 3-day trading challenge, and 95 of every 100 ignored it. I rebuilt the emails around the people still listening. Five months later, every number went up at every single challenge.</p>
+  <div class="btns" data-reveal="3">
+    <a class="btn red" href="https://calendly.com/missmichellesencil" target="_blank" rel="noopener">Get emails like these →</a>
+    <a class="btn ghost" href="#receipts">See the receipts ↓</a>
+  </div>
+  <div class="meta" data-reveal="3"><span>5 challenges</span><span>54 promo emails</span><span>May 2025 to August 2026</span></div>
+</header>
+
+<section class="stats" aria-label="Results, March to August 2026">
+  <div class="wrap stat-grid">
+    <div class="stat"><span class="big" data-count="62" data-pre="+" data-suf="%">+62%</span><b>more sign-ups in 5 months</b><small>137 to 222, from a list 22% smaller</small></div>
+    <div class="stat"><span class="big" data-count="2.3" data-dec="1" data-suf="×">2.3×</span><b>higher conversion rate</b><small>0.056% to 0.130% of everyone emailed</small></div>
+    <div class="stat"><span class="big" data-count="2.1" data-dec="1" data-suf="×">2.1×</span><b>more clicks per email</b><small>Click rate 0.163% to 0.337%</small></div>
+    <div class="stat"><span class="big" data-count="165">165</span><b>people hit reply</b><small>to 5 short emails that asked them to</small></div>
+  </div>
+</section>
+
+<section class="scene dark">
+  <div class="wrap">
+    <div class="prob">
+      <div>
+        <p class="label" style="color:#ff8077;margin-bottom:14px" data-reveal>Before</p>
+        <h2 data-reveal="2">80,000 people. <em>Nobody home.</em></h2>
+        <p class="lead" data-reveal="3">Every promo went to the whole list. About 5 in 100 opened, and every challenge brought in fewer sign-ups than the last. More emails weren't the fix. Better ones, to the right people, were.</p>
+      </div>
+      <div class="ba" data-reveal="2">
+        <div class="side">
+          <p class="tag">2025 · whole list</p>
+          <div class="crowd" data-on="5" aria-hidden="true"></div>
+          <ul>
+            <li><span>Emailed</span><b>~80,000</b></li>
+            <li><span>Opened</span><b>5 in 100</b></li>
+            <li><span>Sign-ups</span><b>Falling ↓</b></li>
+          </ul>
+        </div>
+        <div class="side after">
+          <p class="tag">August 2026 · engaged list</p>
+          <div class="crowd" data-on="32" aria-hidden="true"></div>
+          <ul>
+            <li><span>Emailed</span><b>~17,000</b></li>
+            <li><span>Opened</span><b>32 in 100</b></li>
+            <li><span>Sign-ups</span><b>Climbing ↑</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="turn" data-reveal>
+      <span class="big">5,450 opens</span>
+      <p>per email in August 2026. That's more than the 80,000-person list ever got, from a list a quarter of the size. Stop shouting at everyone. Talk to the people who listen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="receipts">
+  <div class="wrap">
+    <p class="label" style="color:var(--red);margin-bottom:14px" data-reveal>The highlights</p>
+    <h2 data-reveal="2">The receipts. <em>Read 'em and weep.</em></h2>
+    <ul class="receipts">
+      <li data-reveal><span class="big" data-count="41">41</span><b>sign-ups from one email.</b><span>August's long-form Email 2. The best conversion rate on record, about 0.23%.</span></li>
+      <li data-reveal="2"><span class="big" data-count="146">146</span><b>sign-ups from 5 long-form emails.</b><span>In a single challenge, August 2026.</span></li>
+      <li data-reveal><span class="big" data-count="45">45</span><b>of every 100 clickers signed up.</b><span>On long-form emails, at every challenge. Get them to click and they're in.</span></li>
+      <li data-reveal="2"><span class="big" data-count="111">111</span><b>replies from 3 emails.</b><span>Short, personal hand-raise emails that woke the list up in March 2026.</span></li>
+      <li data-reveal><span class="big" data-count="40" data-suf="%">40%</span><b>open rate on follow-ups.</b><span>Did-not-buy emails to people who showed up but didn't buy. Up from 25%.</span></li>
+      <li data-reveal="2"><span class="big" data-count="5">5</span><b>VIP buyers straight from promo emails.</b><span>August 2026. The most of any challenge on record.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="scene off">
+  <div class="wrap">
+    <p class="label" style="color:var(--red);margin-bottom:14px" data-reveal>What I did</p>
+    <h2 data-reveal="2">Every email had <em>one job.</em></h2>
+    <ol class="jobs">
+      <li class="job" data-reveal><span class="n">01</span><div><h3>Hand-raise emails</h3><p>Job: wake the list up. Short, personal emails that ask people to hit reply.</p></div><div class="proof"><b>165 replies</b>from 5 emails in 2026</div></li>
+      <li class="job" data-reveal><span class="n">02</span><div><h3>Long-form promo emails</h3><p>Job: earn the sign-up. Story first, pitch second, built on the buyer's fears and wants.</p></div><div class="proof"><b>45 in 100</b>clickers signed up, at every challenge</div></li>
+      <li class="job" data-reveal><span class="n">03</span><div><h3>Close-out emails</h3><p>Job: make "later" feel expensive. Urgency and the deadline, without the panic.</p></div><div class="proof"><b>The deadline email</b>beat every other close-out email</div></li>
+      <li class="job" data-reveal><span class="n">04</span><div><h3>Did-not-buy emails</h3><p>Job: bring back people who showed up to the challenge but didn't buy.</p></div><div class="proof"><b>25% → 40%</b>open rate</div></li>
+      <li class="job" data-reveal><span class="n">05</span><div><h3>Read the receipts</h3><p>Job: make the next run better. After every send, the winning subject lines and angles went into the next brief.</p></div><div class="proof"><b>3 for 3</b>challenges where every number went up</div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="scene">
+  <div class="wrap">
+    <p class="label" style="color:var(--red);margin-bottom:14px" data-reveal>The results</p>
+    <h2 data-reveal="2">Same list. <em>Better every time.</em></h2>
+    <p class="lead" style="color:var(--grey)" data-reveal="3">Three challenges in a row on the same engaged list. Every number went up at every one. No lucky spike, just a climb.</p>
+    <div class="multi" id="multi"></div>
+    <p class="note">Promo emails only: long-form and close-out, all sends per challenge combined. Every rate is recalculated from the raw counts.</p>
+  </div>
+</section>
+
+<section class="scene dark">
+  <div class="wrap">
+    <p class="label" style="color:#ff8077;margin-bottom:14px" data-reveal>The playbook</p>
+    <h2 data-reveal="2">Steal it. <em>Or let me run it for you.</em></h2>
+    <ol class="next">
+      <li data-reveal><b>Find who's actually listening.</b><span>A smaller list that opens beats a big one that doesn't.</span></li>
+      <li data-reveal><b>Get them to hit reply.</b><span>Replies wake a list up faster than any subject line trick.</span></li>
+      <li data-reveal><b>Let long-form do the selling.</b><span>Story first, pitch second. 45 of every 100 clickers said yes.</span></li>
+      <li data-reveal><b>Make the deadline do the closing.</b><span>One sharp last-call email beats five "don't miss out" reminders.</span></li>
+      <li data-reveal><b>Cut what doesn't earn its send.</b><span>Weak slots get dropped, so the list stays happy and subscribed.</span></li>
+      <li data-reveal><b>Read the receipts. Every send.</b><span>What wins goes into the next brief. That's why it climbs.</span></li>
+    </ol>
+    <p class="fine" data-reveal><b>The fine print, because I don't do fluff:</b> part of the open-rate jump comes from the cleaner list and Apple Mail opening some emails on its own. So I judge my copy by sign-ups, not opens. Those went up 62%.</p>
+  </div>
+</section>
+
+<section class="scene end">
+  <div class="wrap">
+    <h2 data-reveal>Your list is listening. <em>Make it pay.</em></h2>
+    <p class="lead" data-reveal="2">Start with a free audit of your emails and content, or book a call and tell me about your business.</p>
+    <div class="btns" data-reveal="3">
+      <a class="btn red" href="https://calendly.com/missmichellesencil" target="_blank" rel="noopener">Get your FREE Content Audit</a>
+      <a class="btn ghost" href="https://calendly.com/missmichellesencil" target="_blank" rel="noopener">Book a FREE Call</a>
+    </div>
+    <img class="sig" src="img/signature.png" alt="Michelle's signature" width="420" height="160" loading="lazy">
+  </div>
+</section>
+
+<p class="src wrap">Numbers come from the client's email reports for each challenge, recalculated from the raw counts. Client details are kept private.</p>
+</main>
+
+<script>
+(() => {
+  document.documentElement.classList.add('js');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+
+  /* before/after crowds: 100 people each */
+  document.querySelectorAll('.crowd').forEach(c => { c.innerHTML = Array.from({ length: 100 }, () => '<i></i>').join(''); });
+
+  /* 100-dot grids for regs per 100 clicks */
+  document.querySelectorAll('.grid100').forEach(g => { g.innerHTML = Array.from({ length: 100 }, () => '<i></i>').join(''); });
+
+  /* small multiples: March, June, August 2026 */
+  const MULTI = [
+    ['Open rate', 'opens ÷ emails delivered', [15.68, 20.05, 31.83], v => v.toFixed(1) + '%'],
+    ['Click rate', 'clicks ÷ emails delivered', [0.163, 0.228, 0.337], v => v.toFixed(3) + '%'],
+    ['Conversion rate', 'sign-ups ÷ emails delivered', [0.056, 0.078, 0.130], v => v.toFixed(3) + '%'],
+    ['Sign-ups', 'total from promo emails', [137, 158, 222], v => String(v)]
+  ];
+  $('multi').innerHTML = MULTI.map(([t, sub, vals, f]) => {
+    const max = Math.max(...vals), gain = vals[2] / vals[0];
+    return `<div class="mini" data-reveal><h3>${t}</h3><p class="sub">${sub}</p>
+      <div class="bars3">${vals.map(v => `<div style="--h:${(v / max * 100).toFixed(1)}%"><span>${f(v)}</span></div>`).join('')}</div>
+      <div class="xl"><span>Mar 26</span><span>Jun 26</span><span>Aug 26</span></div>
+      <p class="up">▲ ${gain >= 1.95 ? gain.toFixed(1) + '× ' : '+' + Math.round((gain - 1) * 100) + '% '}since March</p></div>`;
+  }).join('');
+
+  /* count-up for the stat strip */
+  const countUp = el => {
+    const end = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), pre = el.dataset.pre || '', suf = el.dataset.suf || '';
+    if (reduce) return;
+    const t0 = performance.now(), dur = 1300;
+    const step = now => {
+      const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      const v = end * e;
+      el.textContent = pre + (dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US')) + suf;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  /* light up dots one by one */
+  const fill = (dots, n, gap) => dots.forEach((d, i) => {
+    if (i < n) reduce ? d.classList.add('on') : setTimeout(() => d.classList.add('on'), i * gap);
+  });
+
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    el.classList.add('in');
+    if (el.matches('.stats')) el.querySelectorAll('[data-count]').forEach(countUp);
+    if (el.matches('.receipts li')) el.querySelectorAll('[data-count]').forEach(countUp);
+    if (el.matches('.ba')) el.querySelectorAll('.crowd').forEach(c => {
+      const n = +c.dataset.on, dots = [...c.children];
+      /* spread the lit dots across the crowd */
+      const pick = n <= 5 ? [7, 23, 48, 66, 91] : Array.from({ length: n }, (_, i) => Math.floor(i * 100 / n + (i * 37 % 3)));
+      fill(pick.map(i => dots[i]), n, n <= 5 ? 220 : 40);
+    });
+    if (el.matches('.dots-pair')) el.querySelectorAll('.grid100').forEach(g => fill([...g.children], +g.dataset.on, 18));
+    io.unobserve(el);
+  }), { threshold: 0.2 });
+  document.querySelectorAll('[data-reveal], .stats').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
