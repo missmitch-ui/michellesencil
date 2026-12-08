@@ -176,11 +176,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
   .receipts .big{font-size:76px;min-width:1.3ch}
   .receipts b{font-size:18px;padding-top:2px}
 }
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .js [data-reveal]{opacity:1;transform:none;transition:none}
-  .bars3 div{transform:none;transition:none}.bars3 div span{opacity:1;transition:none}
-}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -321,7 +317,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 <script>
 (() => {
   document.documentElement.classList.add('js');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Animations are part of the story, so they stay on even when a phone asks for reduced motion. */
+  const reduce = false;
   const $ = id => document.getElementById(id);
 
   /* before/after crowds: 100 people each */

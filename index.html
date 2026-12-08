@@ -545,19 +545,7 @@ footer .fsig{display:block;height:60px;width:auto;margin:18px auto 0;filter:inve
   .lcard .bland,.lcard .mine{font-size:15.5px}
   .fan{grid-template-columns:minmax(0,1fr)}.sample{min-height:0}
   footer .fsig{height:46px}}
-@media(prefers-reduced-motion:reduce){
-  .step .u{background-size:100% 3px;transition:none}.stack .panel{transition:none}
-  .ai-photo img,.behind img{transform:none!important;transition:none}
-  .clones .c,.clone-tag{animation:none!important;opacity:1!important;translate:none!important}
-  .rstamp{animation:none!important;opacity:.92}.rstamp .spin,.machine .lights i,.machine .gauge i,.human-badge svg,.belt::after{animation:none}
-  .tm-track{animation:none}.tm-marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
-  html{scroll-behavior:auto}
-  .js [data-reveal]{opacity:1;transform:none;transition:none}
-  .ticker .track{animation:none}
-  .intro .mono,.intro .line,.intro .btn,.intro .sig .name,.intro .sig img{animation:none;opacity:1;clip-path:none}
-  .card3d,.door,.btn,.fan .sample{transition:none}
-  .think-track{height:auto}.think-sticky{position:relative;height:auto;padding:110px 0}.grp{grid-area:auto;margin-bottom:18px}.grp.off{opacity:1;transform:none}.think li{color:#fff;-webkit-text-stroke:0}.think .closer{opacity:1;transform:none}.think .count{display:none}
-  .kpis path{stroke-dashoffset:0}.cb-top span::before,.caret::after{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body class="nojs">
@@ -965,7 +953,8 @@ footer .fsig{display:block;height:60px;width:auto;margin:18px auto 0;filter:inve
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const ext = u => /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : '';
   const $ = id => document.getElementById(id);
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Animations are part of the story, so they stay on even when a phone asks for reduced motion. */
+  const reduce = false;
 
   document.body.classList.remove('nojs');
   document.documentElement.classList.add('js');
