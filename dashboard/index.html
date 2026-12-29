@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Freelance dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e0d0d;--paper:#fff;--off:#f3f1ee;--red:#d42a20;--grey:#6b6563;--line:#e2dedb}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;color-scheme:light;background:var(--paper);color:var(--ink);font:16px/1.5 Avenir,"Avenir Next","Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"League Gothic",Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,7vw,84px)}h2{font-size:clamp(34px,4.2vw,50px);margin-bottom:18px}
+p{margin:0}a{color:inherit}
+a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.band{padding:clamp(32px,4.4vw,56px) max(5vw,18px)}.in{max-width:1160px;margin:0 auto}
+.dark{background:var(--ink);color:#fff}.off{background:var(--off)}
+.head{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:end}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:99px;background:#fff;color:var(--ink);font-weight:800;font-size:15px;text-decoration:none}
+.btn:hover{background:var(--red);color:#fff}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+nav div{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,18px)}
+nav a{flex:none;text-decoration:none;font-weight:700;font-size:14px;padding:11px 14px;border-radius:99px}nav a:hover{background:var(--ink);color:#fff}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.big{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:210px;padding:26px;text-decoration:none;background:var(--ink);color:#fff}
+.big.r{background:var(--red)}.big h2{margin:0 0 10px;font-size:clamp(36px,4.6vw,58px)}
+.big span{font-weight:800}.big:hover span{text-decoration:underline;text-underline-offset:4px}
+ul,ol{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
+.off .row{border-color:#d8d3cf}
+ol{counter-reset:s}ol .row{grid-template-columns:44px minmax(0,1fr) auto;counter-increment:s}
+ol .row::before{content:counter(s);font:400 38px/1 "League Gothic",Impact,sans-serif;color:var(--red)}
+.row b{display:block;font-size:17px;line-height:1.3}.row small{display:block;font-size:14px;color:var(--grey)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.acts a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:99px;font-size:14px;font-weight:800;text-decoration:none;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.acts a:hover{background:var(--ink);color:#fff}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,5vw,70px)}
+.live{height:620px;margin-top:14px}
+.foot{font-size:14px;color:#d6d1ce;max-width:46em}
+@media(max-width:760px){.two,.cols{grid-template-columns:minmax(0,1fr)}.big{min-height:170px}.row{grid-template-columns:minmax(0,1fr)}ol .row{grid-template-columns:36px minmax(0,1fr)}ol .acts{grid-column:2}.acts{justify-content:flex-start;margin-top:6px}}
+</style>
+</head>
+<body>
+<header class="band dark"><div class="in head"><h1>Michelle's freelance dashboard</h1>
+<div class="btns"><a class="btn" href="https://mail.google.com/" target="_blank" rel="noopener">Gmail</a><a class="btn" href="https://calendly.com/login" target="_blank" rel="noopener">Calendly</a><a class="btn" href="https://app.clickup.com/" target="_blank" rel="noopener">ClickUp</a></div></div></header>
+<nav aria-label="Sections"><div><a href="#track">Trackers</a><a href="#client">Client steps</a><a href="#work">Portfolio and CV</a><a href="#prices">Prices</a><a href="#more">Profiles and tools</a></div></nav>
+<main>
+<section class="band" id="track"><div class="in"><h2>Trackers</h2><div class="two">
+<div><a class="big r" href="https://claude.ai/artifact/HSzofexGMSw6cqtaFuwwwr" target="_blank" rel="noopener"><div><h2>Outreach tracker</h2><p>Leads, stages and follow-ups. The lead finder adds new ones here.</p></div><span>Open outreach tracker</span></a></div>
+<div><a class="big" href="https://claude.ai/artifact/6TmkZqiVym63nYCB3XEYxp" target="_blank" rel="noopener"><div><h2>Job applications</h2><p>Saved, applied, interview, offer. Follow-up dates fill themselves in.</p></div><span>Open job tracker</span></a></div>
+</div><div id="lives" hidden><div class="live" id="l1" title="Outreach tracker"></div><div class="live" id="l2" title="Job application tracker"></div></div></div></section>
+
+<section class="band off" id="client"><div class="in"><h2>From booked call to happy client</h2><ol id="steps"></ol></div></section>
+
+<section class="band" id="work"><div class="in"><h2>Portfolio and CV</h2><ul id="workl"></ul></div></section>
+
+<section class="band off"><div class="in cols"><div id="prices"><h2>Prices and offer</h2><ul id="pricel"></ul></div><div id="more"><h2>Profiles and tools</h2><ul id="morel"></ul></div></div></section>
+</main>
+<footer class="band dark"><div class="in"><p class="foot">This page only holds links. Trackers open with your Claude login, and documents open with your GitHub login, so nobody else can see what's inside them.</p></div></footer>
+<script>
+/* TO ADD A LINK: copy a line, change the name, the note and the address.
+   This page is public. Never put client names, prices, passwords or bank details here. */
+const REPO='https://github.com/missmitch-ui/Freelance-BIZ/',
+ doc=n=>REPO+'raw/main/'+n.split('/').map(encodeURIComponent).join('/'),
+ view=n=>REPO+'blob/main/'+n.split('/').map(encodeURIComponent).join('/'),
+ T='Client templates/',cu=i=>'https://app.clickup.com/t/'+i;
+const LISTS={
+ steps:[
+  ['Discovery call confirmation email','Send it when someone books',[['Download',doc(T+'1 - Discovery call confirmation email.docx')],['ClickUp',cu('86exbxrxt')]]],
+  ['Discovery call reminder emails','24 hours and 1 hour before the call',[['Download',doc(T+'2 - Discovery call reminder emails (24hr and 1hr).docx')],['ClickUp',cu('86exbxrv4')]]],
+  ['Follow-up emails and messages','48 and 72 hours after the call',[['Download',doc(T+'3 - After-call follow-ups (48hr and 72hr).docx')],['ClickUp',cu('86exbxtde')]]],
+  ['Proposal template','Strategy, timeline and investment',[['Download',doc(T+'4 - Strategy, timeline and investment (proposal template).docx')],['ClickUp',cu('86exbxt52')]]],
+  ['Contractor agreement template','Statement of work and terms',[['Download',doc(T+'5 - Independent contractor agreement and statement of work.docx')],['ClickUp',cu('86exbxtuq')]]],
+  ['Invoice template','Adds up the totals for you',[['Download',doc(T+'6 - Invoice template.xlsx')],['ClickUp',cu('86exbxtym')]]],
+  ['Onboarding questionnaire','Send it with the welcome email',[['Questionnaire',doc(T+'7 - Client onboarding questionnaire.docx')],['Welcome email',doc(T+'7b - Onboarding welcome email.docx')],['ClickUp',cu('86exbxu5c')]]],
+  ['Client project dashboard','Master copy with sample data',[['Open',"https://claude.ai/artifact/6rE576dE5dcFy776fnJMoY"],['ClickUp',cu('86exbxu18')]]]],
+ workl:[
+  ['Portfolio website','The link to send people',[['Open','https://missmitch-ui.github.io/michellesencil/']]],
+  ['ATS-friendly CV','For Indeed and other job portals',[['Download',doc('CV/Michelle Sencil CV - ATS.pdf')],['Edit in Canva','https://www.canva.com/design/DAHd44cdcoo/edit']]],
+  ['Designed CV','For direct emails',[['Download',doc('CV/Michelle Sencil CV - Designed.pdf')],['Edit in Canva','https://www.canva.com/design/DAHd4080l9w/edit']]]],
+ pricel:[
+  ['Offer, prices and ideal client','Check it before you quote',[['Open',view('Offer, prices and ideal client.md')]]],
+  ['50 pricing scenarios','Find the closest match to your lead',[['Open',view('Pricing scenarios (mock-up).md')]]]],
+ morel:[
+  ['Indeed','Job search',[['Open','https://ph.indeed.com/']]],
+  ['LinkedIn','Your profile',[['Open','https://www.linkedin.com/in/missmichellesencil/']]],
+  ['Booking page','Send this to leads',[['Open','https://calendly.com/missmichellesencil']]],
+  ['GitHub files','Your private business folder',[['Open',REPO]]]]
+};
+const mk=(t,x,p)=>{const n=document.createElement(t);if(x)n.textContent=x;if(p)p.append(n);return n};
+for(const id in LISTS)for(const [name,note,links] of LISTS[id]){
+ const li=mk('li','',document.getElementById(id));li.className='row';
+ const d=mk('div','',li);mk('b',name,d);mk('small',note,d);
+ const a=mk('div','',li);a.className='acts';
+ for(const [label,href] of links){const k=mk('a',label,a);k.href=href;k.target='_blank';k.rel='noopener';k.setAttribute('aria-label',label+': '+name)}
+}
+/* Inside Claude, both trackers also show live on the page. On GitHub the buttons open them. */
+(async()=>{try{
+ const embed=await window.claude?.use?.('embed');if(!embed?.render)return;
+ document.getElementById('lives').hidden=false;
+ for(const [id,u] of [['l1','HSzofexGMSw6cqtaFuwwwr'],['l2','6TmkZqiVym63nYCB3XEYxp']])
+  await embed.render(document.getElementById(id),{server:'Artifacts',tool:'render_artifact',theme:'light',input:{slug:'https://claude.ai/artifact/'+u}});
+}catch(e){}})();
+</script>
+</body>
+</html>
