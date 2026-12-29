@@ -54,6 +54,11 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3p
 .acts button,.plain{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border:0;border-radius:99px;font-size:14px;font-weight:800;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink);text-decoration:none}
 .acts button:hover,.plain:hover{background:var(--ink);color:#fff}
 .more{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}[hidden]{display:none!important}
+.msg{background:#fff;padding:24px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.msg .top{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;align-items:baseline;width:100%}.msg .top b{font-size:15px}.msg .top small{font-size:14px;color:var(--grey)}
+.msg .say{font-size:20px;line-height:1.35;font-weight:800;overflow-wrap:anywhere}.msg h3{margin:4px 0 0;font-size:15px}.msg h3.need{color:var(--red)}
+.msg ul{width:100%}.msg li{padding:7px 0;border-top:1px solid var(--line);font-size:15px;overflow-wrap:anywhere}.msg .acts{justify-content:flex-start;margin-top:auto}
+.old li{padding:11px 0;border-top:1px solid #d8d3cf;font-size:15px;overflow-wrap:anywhere}.old{margin-top:16px}.old small{display:block;font-size:14px;color:var(--grey)}
 .foot{font-size:14px;color:#d6d1ce;max-width:46em}
 @media(max-width:760px){.lead{grid-template-columns:minmax(0,1fr)}.two,.cols{grid-template-columns:minmax(0,1fr)}.big{min-height:170px}.row{grid-template-columns:minmax(0,1fr)}ol .row{grid-template-columns:36px minmax(0,1fr)}ol .acts{grid-column:2}.acts{justify-content:flex-start;margin-top:6px}}
 </style>
@@ -61,11 +66,12 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3p
 <body>
 <header class="band dark"><div class="in head"><h1>Michelle's freelance dashboard</h1>
 <div class="btns"><a class="btn" href="https://mail.google.com/" target="_blank" rel="noopener">Gmail</a><a class="btn" href="https://calendly.com/login" target="_blank" rel="noopener">Calendly</a><a class="btn" href="https://app.clickup.com/" target="_blank" rel="noopener">ClickUp</a></div></div></header>
-<nav aria-label="Sections"><div><a href="#track">Trackers</a><a href="#client">Client steps</a><a href="#work">Portfolio and CV</a><a href="#prices">Prices</a><a href="#more">Profiles and tools</a></div></nav>
+<nav aria-label="Sections"><div><a href="#news" id="newsnav" hidden>Updates</a><a href="#track">Trackers</a><a href="#client">Client steps</a><a href="#work">Portfolio and CV</a><a href="#prices">Prices</a><a href="#more">Profiles and tools</a></div></nav>
 <main>
+<section class="band off" id="news" hidden><div class="in"><h2>From your assistants</h2><p class="note" id="newsnote" role="status" hidden></p><div class="two" id="newsl"></div><div id="newsold"></div></div></section>
 <section class="band" id="track"><div class="in"><h2>Trackers</h2><div class="two">
-<a class="big r" id="c-leads" href="https://claude.ai/artifact/HSzofexGMSw6cqtaFuwwwr" target="_blank" rel="noopener"><div><div class="num" id="n-leads" hidden></div><h2>Outreach tracker</h2><p id="s-leads">Leads, stages and follow-ups. The lead finder adds new ones every day at 6 PM.</p></div><span id="g-leads">Open outreach tracker</span></a>
-<a class="big" id="c-jobs" href="https://claude.ai/artifact/6TmkZqiVym63nYCB3XEYxp" target="_blank" rel="noopener"><div><div class="num" id="n-jobs" hidden></div><h2>Job applications</h2><p id="s-jobs">Saved, applied, interview, offer. The job finder adds new ones every day at 7 AM.</p></div><span id="g-jobs">Open job tracker</span></a>
+<a class="big r" id="c-leads" href="https://claude.ai/artifact/HSzofexGMSw6cqtaFuwwwr" target="_blank" rel="noopener"><div><div class="num" id="n-leads" hidden></div><h2>Outreach tracker</h2><p id="s-leads">Leads, stages and follow-ups. Scout adds new ones every day at 6 PM.</p></div><span id="g-leads">Open outreach tracker</span></a>
+<a class="big" id="c-jobs" href="https://claude.ai/artifact/6TmkZqiVym63nYCB3XEYxp" target="_blank" rel="noopener"><div><div class="num" id="n-jobs" hidden></div><h2>Job applications</h2><p id="s-jobs">Saved, applied, interview, offer. Hunter adds new ones every day at 7 AM.</p></div><span id="g-jobs">Open job tracker</span></a>
 </div>
 <div class="panel" id="p-leads" hidden></div><div class="panel" id="p-jobs" hidden></div></div></section>
 
@@ -113,6 +119,40 @@ for(const id in LISTS)for(const [name,note,links] of LISTS[id]){
  const a=mk('div','',li);a.className='acts';
  for(const [label,href] of links){const k=mk('a',label,a);k.href=href;k.target='_blank';k.rel='noopener';k.setAttribute('aria-label',label+': '+name)}
 }
+/* ASSISTANT UPDATES. Runs only inside Claude. The two assistants post here after each run.
+   The messages are stored privately with this page, never in this file, so the GitHub copy shows nothing. */
+(async()=>{
+ const db=await window.claude?.use?.('db').catch(()=>null);if(!db)return;
+ const $=i=>document.getElementById(i),str=x=>typeof x==='string'?x:'',list=x=>Array.isArray(x)?x.filter(i=>typeof i==='string'&&i):[];
+ const WHO={outreach:['Raven, outreach','every day at 7 PM','Raven: outreach (7 PM)'],jobs:['Hunter, job applications','every day at 7 AM','Hunter: job applications (7 AM)']};
+ const when=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})};
+ const say=t=>{$('newsnote').textContent=t;$('newsnote').hidden=!t};
+ let rows=[],open=false,busy='';
+ $('news').hidden=$('newsnav').hidden=false;say('Loading updates.');
+ const slow=setTimeout(()=>say('Updates are taking a while to load. They will appear here when they arrive.'),10000);
+ function card(k){
+  const [name,times,session]=WHO[k],r=rows.find(x=>x.who===k),c=mk('article','',$('newsl'));c.className='msg';
+  const t=mk('div','',c);t.className='top';mk('b',name,t);mk('small',r?when(r.at):'Reports '+times,t);
+  if(!r){mk('p','No update yet.',c);return}
+  mk('p',str(r.headline),c).className='say';
+  const need=list(r.needs),did=list(r.did);
+  if(need.length){const h=mk('h3',r.done?'You marked this as done':'Needs you',c);if(!r.done)h.className='need';const u=mk('ul','',c);need.forEach(x=>mk('li',x,u));
+   if(!r.done)mk('p','To answer, open \u201c'+session+'\u201d in the Claude app and reply there.',c).className='note'}
+  if(did.length){mk('h3','What I did',c);const u=mk('ul','',c);did.forEach(x=>mk('li',x,u))}
+  if(need.length){const a=mk('div','',c);a.className='acts';const b=mk('button',r.done?'Undo':'Mark as done',a);b.type='button';b.id='done-'+k;b.disabled=busy===r.id;
+   b.onclick=async()=>{busy=r.id;b.disabled=true;let bad='';try{await db.doc('updates/'+r.id).update({done:!r.done})}catch(e){bad='That did not save. Try again in a moment.'}busy='';draw();say(bad)}}
+ }
+ function draw(){
+  const f=document.activeElement?.id;$('newsl').replaceChildren();Object.keys(WHO).forEach(card);
+  const last=Object.keys(WHO).map(k=>rows.find(r=>r.who===k)),old=rows.filter(r=>WHO[r.who]&&!last.includes(r)),o=$('newsold');o.replaceChildren();
+  if(old.length){const m=mk('div','',o);m.className='more';const b=mk('button',open?'Hide earlier updates':'Show earlier updates',m);b.type='button';b.className='plain';b.id='oldbtn';b.setAttribute('aria-expanded',open);b.onclick=()=>{open=!open;draw()};
+   if(open){const u=mk('ul','',o);u.className='old';for(const r of old){const li=mk('li','',u);mk('small',WHO[r.who][0]+', '+when(r.at),li);li.append(str(r.headline))}}}
+  if(f&&/^(done-|oldbtn)/.test(f))$(f)?.focus();
+ }
+ db.collection('updates').orderBy('at','desc').limit(60).onSnapshot(q=>{
+  rows=q.docs.map(d=>({...d.data(),id:d.id}));if(!q.metadata.fromCache||rows.length){clearTimeout(slow);say('');draw()}
+ },()=>{clearTimeout(slow);say('Updates could not be loaded. Reload the page to try again.')});
+})();
 /* LIVE OVERVIEW. Runs only inside Claude, with Michelle's own login. It reads the two trackers and changes nothing.
    No lead or job is ever written in this file. On GitHub the two cards are plain links. */
 (async()=>{
