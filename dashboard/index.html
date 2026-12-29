@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Freelance dashboard</title>
+<meta name="claude:search" content="A freelancer's home page with links to trackers, client templates, CVs, prices and tools. Inside Claude it also shows a live overview of the outreach tracker and the job application tracker: counts by stage, what to do today, and buttons for each lead's social profiles or each job's post. Black, white and red, with tall condensed headlines.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
@@ -40,9 +41,21 @@ ol .row::before{content:counter(s);font:400 38px/1 "League Gothic",Impact,sans-s
 .acts a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:99px;font-size:14px;font-weight:800;text-decoration:none;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
 .acts a:hover{background:var(--ink);color:#fff}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,5vw,70px)}
-.live{height:620px;margin-top:14px}
+.live{height:620px;margin-top:18px}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.big[aria-expanded=true]{box-shadow:inset 0 -10px 0 #fff,0 0 0 3px var(--ink)}
+.num{font:400 clamp(58px,8vw,92px)/.85 "League Gothic",Impact,sans-serif}
+.panel{padding-top:34px}.bar{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;margin-bottom:16px}.bar h2{margin:0}
+.stages{display:flex;flex-wrap:wrap;gap:8px 30px;margin:0 0 14px}.stages li{font-size:15px;color:var(--grey)}.stages b{color:var(--ink);font:400 34px/1 "League Gothic",Impact,sans-serif;margin-right:7px}
+.note{font-size:15px;color:var(--grey);max-width:44em}
+.lead{padding:18px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:8px 34px;align-items:start}
+.lead b{font-size:19px;line-height:1.25}.lead small{display:block;font-size:14px;color:var(--grey);overflow-wrap:anywhere}.lead .do{font-weight:800;margin-top:6px}.lead .do.due{color:var(--red)}
+.lead p{font-size:15px;margin-top:4px;overflow-wrap:anywhere}
+.acts button,.plain{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border:0;border-radius:99px;font-size:14px;font-weight:800;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink);text-decoration:none}
+.acts button:hover,.plain:hover{background:var(--ink);color:#fff}
+.more{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}[hidden]{display:none!important}
 .foot{font-size:14px;color:#d6d1ce;max-width:46em}
-@media(max-width:760px){.two,.cols{grid-template-columns:minmax(0,1fr)}.big{min-height:170px}.row{grid-template-columns:minmax(0,1fr)}ol .row{grid-template-columns:36px minmax(0,1fr)}ol .acts{grid-column:2}.acts{justify-content:flex-start;margin-top:6px}}
+@media(max-width:760px){.lead{grid-template-columns:minmax(0,1fr)}.two,.cols{grid-template-columns:minmax(0,1fr)}.big{min-height:170px}.row{grid-template-columns:minmax(0,1fr)}ol .row{grid-template-columns:36px minmax(0,1fr)}ol .acts{grid-column:2}.acts{justify-content:flex-start;margin-top:6px}}
 </style>
 </head>
 <body>
@@ -51,9 +64,10 @@ ol .row::before{content:counter(s);font:400 38px/1 "League Gothic",Impact,sans-s
 <nav aria-label="Sections"><div><a href="#track">Trackers</a><a href="#client">Client steps</a><a href="#work">Portfolio and CV</a><a href="#prices">Prices</a><a href="#more">Profiles and tools</a></div></nav>
 <main>
 <section class="band" id="track"><div class="in"><h2>Trackers</h2><div class="two">
-<div><a class="big r" href="https://claude.ai/artifact/HSzofexGMSw6cqtaFuwwwr" target="_blank" rel="noopener"><div><h2>Outreach tracker</h2><p>Leads, stages and follow-ups. The lead finder adds new ones here.</p></div><span>Open outreach tracker</span></a></div>
-<div><a class="big" href="https://claude.ai/artifact/6TmkZqiVym63nYCB3XEYxp" target="_blank" rel="noopener"><div><h2>Job applications</h2><p>Saved, applied, interview, offer. Follow-up dates fill themselves in.</p></div><span>Open job tracker</span></a></div>
-</div><div id="lives" hidden><div class="live" id="l1" title="Outreach tracker"></div><div class="live" id="l2" title="Job application tracker"></div></div></div></section>
+<a class="big r" id="c-leads" href="https://claude.ai/artifact/HSzofexGMSw6cqtaFuwwwr" target="_blank" rel="noopener"><div><div class="num" id="n-leads" hidden></div><h2>Outreach tracker</h2><p id="s-leads">Leads, stages and follow-ups. The lead finder adds new ones every day at 6 PM.</p></div><span id="g-leads">Open outreach tracker</span></a>
+<a class="big" id="c-jobs" href="https://claude.ai/artifact/6TmkZqiVym63nYCB3XEYxp" target="_blank" rel="noopener"><div><div class="num" id="n-jobs" hidden></div><h2>Job applications</h2><p id="s-jobs">Saved, applied, interview, offer. The job finder adds new ones every day at 7 AM.</p></div><span id="g-jobs">Open job tracker</span></a>
+</div>
+<div class="panel" id="p-leads" hidden></div><div class="panel" id="p-jobs" hidden></div></div></section>
 
 <section class="band off" id="client"><div class="in"><h2>From booked call to happy client</h2><ol id="steps"></ol></div></section>
 
@@ -61,7 +75,7 @@ ol .row::before{content:counter(s);font:400 38px/1 "League Gothic",Impact,sans-s
 
 <section class="band off"><div class="in cols"><div id="prices"><h2>Prices and offer</h2><ul id="pricel"></ul></div><div id="more"><h2>Profiles and tools</h2><ul id="morel"></ul></div></div></section>
 </main>
-<footer class="band dark"><div class="in"><p class="foot">This page only holds links. Trackers open with your Claude login, and documents open with your GitHub login, so nobody else can see what's inside them.</p></div></footer>
+<footer class="band dark"><div class="in"><p class="foot">The public copy of this page only holds links. The live overview shows only inside Claude, when you are signed in. Trackers open with your Claude login, and documents open with your GitHub login, so nobody else can see what's inside them.</p></div></footer>
 <script>
 /* TO ADD A LINK: copy a line, change the name, the note and the address.
    This page is public. Never put client names, prices, passwords or bank details here. */
@@ -99,13 +113,103 @@ for(const id in LISTS)for(const [name,note,links] of LISTS[id]){
  const a=mk('div','',li);a.className='acts';
  for(const [label,href] of links){const k=mk('a',label,a);k.href=href;k.target='_blank';k.rel='noopener';k.setAttribute('aria-label',label+': '+name)}
 }
-/* Inside Claude, both trackers also show live on the page. On GitHub the buttons open them. */
-(async()=>{try{
- const embed=await window.claude?.use?.('embed');if(!embed?.render)return;
- document.getElementById('lives').hidden=false;
- for(const [id,u] of [['l1','HSzofexGMSw6cqtaFuwwwr'],['l2','6TmkZqiVym63nYCB3XEYxp']])
-  await embed.render(document.getElementById(id),{server:'Artifacts',tool:'render_artifact',theme:'light',input:{slug:'https://claude.ai/artifact/'+u}});
-}catch(e){}})();
+/* LIVE OVERVIEW. Runs only inside Claude, with Michelle's own login. It reads the two trackers and changes nothing.
+   No lead or job is ever written in this file. On GitHub the two cards are plain links. */
+(async()=>{
+ const mcp=await window.claude?.use?.('mcp').catch(()=>null);if(!mcp)return;
+ const $=i=>document.getElementById(i);
+ const T={
+  leads:{url:'https://claude.ai/artifact/HSzofexGMSw6cqtaFuwwwr',id:'85336fa7-f5de-4a6d-b029-030932256435',node:'6793f818-559d',sheet:'Outreach'},
+  jobs:{url:'https://claude.ai/artifact/6TmkZqiVym63nYCB3XEYxp',id:'2c3a9c35-765d-47c1-b3c8-6ef66f111e29',node:'41995457-1ade',sheet:'Applications'}};
+ const val=c=>{if(c==null)return'';if(typeof c!=='object')return typeof c==='string'?c.replace(/^'/,''):c;
+  if('formula'in c)return val(c.value);if('error'in c)return'';return c.date??c.dateTime?.slice(0,10)??c.shown??c.number??c.markdown??c.name??''};
+ const read=async(t,range)=>{
+  const res=await mcp.callTool('Claude Docs','read',{ref:{object:'node',id:t.node},container:{kind:'project',id:t.id},engine:'workbook',payload:{kind:'readCells',sheet:t.sheet,range}},{cache:false});
+  let p=res.payload;if(typeof p==='string')p=JSON.parse(p);
+  const v=p?.value??p;if(!v||!('rows'in v))throw{code:'bad_shape'};
+  const out={};for(const k in v.rows||{})out[k]=v.rows[k].map(val);return out};
+ const d=new Date(),today=[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
+ const nice=s=>new Date(s+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+ const SOC=['LinkedIn','Instagram','Facebook','YouTube','TikTok'];
+
+ async function leads(){
+  const names=await read(T.leads,'A6:B505'),ks=Object.keys(names).filter(k=>names[k][0]).map(Number);
+  if(!ks.length)return[];
+  const last=Math.max(...ks),jobs=[read(T.leads,'E6:E'+last)];
+  for(let a=6;a<=last;a+=120)jobs.push(read(T.leads,`G${a}:AG${Math.min(a+119,last)}`));
+  const [due,...parts]=await Promise.all(jobs),rest=Object.assign({},...parts);
+  return ks.map(k=>{const c=rest[k]||[],on=i=>c[i]===true,n=(a,b)=>{let t=0;for(let i=a;i<=b;i++)t+=on(i);return t};
+   const l={name:names[k][0],site:c[1],pod:c[0],email:c[2],src:String(c[3]||'').replace(/^Podcast: /,''),added:String(c[4]||''),note:String(c[21]||''),follow:String(due[k]?.[0]||''),sent:n(15,20),social:SOC.map((s,i)=>[s,c[22+i]]).filter(x=>x[1])};
+   const re=n(6,8),co=n(9,10);
+   l.stage=on(14)?'Client':on(13)?'Walkthrough':on(12)?'Discovery call':on(11)?'Messaged':re+co?'Warming up':on(5)?'Connected':'New';
+   const S=l.social.find(x=>x[0]==='LinkedIn'||x[0]==='Instagram')||l.social[0];
+   l.due=l.stage!=='Client'&&l.follow&&l.follow<=today;
+   const W={New:[6,S?`${S[0]==='LinkedIn'?'Connect on LinkedIn':'Follow on '+S[0]}, then send the first email`:'Send the first email'],
+    Connected:[5,'React to 3 posts'],'Warming up':[4,re>=3&&co>=2?'Warmed up. Say hi':`${re} of 3 reacts, ${co} of 2 comments done`],
+    Messaged:[l.follow?9:3,l.follow?'Follow up on '+nice(l.follow):'Set a follow-up date'],
+    'Discovery call':[1,'Send the walkthrough'],Walkthrough:[1,'Send the invoice'],Client:[10,'Deliver, then ask for a referral']}[l.stage];
+   l.rank=l.due?0:W[0];l.todo=l.due?`Follow-up ${Math.min(l.sent+1,6)} is due (${nice(l.follow)})`:W[1];return l})
+   .sort((a,b)=>a.rank-b.rank||(a.rank===0?a.follow.localeCompare(b.follow):b.added.localeCompare(a.added)))}
+
+ async function jobs(){
+  const r=await read(T.jobs,'A5:M132');
+  return Object.values(r).filter(c=>c[0]||c[1]).map(c=>{
+   const j={name:c[1]||'Role not named',co:c[0],stage:c[2]||'Saved',todo:c[3]||'',follow:String(c[5]||''),where:c[6],link:c[7],pay:c[8],type:c[9],email:/@/.test(c[10])?c[10]:'',note:String(c[12]||'')};
+   j.due=j.stage==='Applied'&&j.follow&&j.follow<=today;
+   j.rank=j.due?0:({Offer:1,'Test task':2,Interview:3,Saved:4,Applied:9})[j.stage]??10;
+   j.todo=j.due?`Follow up now (due ${nice(j.follow)})`:j.stage==='Applied'&&j.follow?'Follow up on '+nice(j.follow):j.todo;return j})
+   .sort((a,b)=>a.rank-b.rank)}
+
+ const link=(p,label,href,who)=>{if(!/^https?:\/\//.test(href||''))return;const a=mk('a',label,p);a.href=href;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',label+': '+who)};
+ const copy=(p,mail)=>{if(!mail)return;const b=mk('button','Copy email',p);b.type='button';b.setAttribute('aria-label','Copy '+mail);
+  b.onclick=()=>navigator.clipboard.writeText(mail).then(()=>b.textContent='Copied',()=>b.textContent=mail)};
+ const fu=R=>(n=>`${n} follow-up${n===1?'':'s'} due.`)(R.filter(r=>r.due).length);
+ const CFG={
+  leads:{get:leads,title:'Leads to work on today',stages:['New','Connected','Warming up','Messaged','Discovery call','Walkthrough','Client'],one:'lead',many:'leads',
+   row(l,x,a){mk('small',[l.src,l.stage,l.added&&'added '+nice(l.added)].filter(Boolean).join(' · '),x.head);if(l.note)mk('p',l.note,x.body);if(l.email)mk('small',l.email,x.body);
+    for(const [s,u] of l.social)link(a,s,u,l.name);copy(a,l.email);link(a,'Website',l.site,l.name);link(a,'Podcast',l.pod,l.name)},
+   sum:L=>{const t=L.map(l=>l.added).sort().pop();return `${fu(L)} ${t?`${(n=>n+(n===1?' lead':' leads'))(L.filter(l=>l.added===t).length)} added ${nice(t)}.`:''} New ones land daily at 6 PM.`}},
+  jobs:{get:jobs,title:'Jobs to work on today',stages:['Saved','Applied','Interview','Test task','Offer','Hired'],one:'job',many:'jobs',
+   row(j,x,a){mk('small',[j.co,j.stage,j.where,j.type,j.pay].filter(Boolean).join(' · '),x.head);if(j.note)mk('p',j.note,x.body);if(j.email)mk('small',j.email,x.body);
+    link(a,'Open job post',j.link,j.name);copy(a,j.email)},
+   sum:J=>`${J.filter(j=>j.stage==='Saved').length} waiting for you to apply. ${fu(J)} New ones land daily at 7 AM.`}};
+ const why=e=>({needs_reauth:'Claude Docs needs you to sign in again: Settings, then Connectors.',server_not_connected:'Claude Docs isn\'t connected. Turn it on in Settings, then Connectors.',
+  selection_required:'Choose which Claude Docs connector to use, then try again.',approval_required:'Claude needs your OK to read this tracker. Try again and choose Allow.',not_in_manifest:'Reading this tracker wasn\'t allowed. Reload the page and choose Allow.',
+  rate_limited:'Too many refreshes. Wait a minute, then try again.',server_unavailable:'The tracker didn\'t answer. Try again in a moment.'})[e?.code]||'The tracker couldn\'t be read. Try again, or open it directly.';
+ const state={leads:{},jobs:{}};let embed;
+
+ function draw(k){
+  const c=CFG[k],s=state[k],p=$('p-'+k),full=p.querySelector('.live');full?.remove();p.replaceChildren();
+  const bar=mk('div','',p);bar.className='bar';mk('h2',c.title,bar);
+  const b=mk('div','',bar);b.className='acts';const re=mk('button',s.busy?'Refreshing':'Refresh',b);re.type='button';re.disabled=!!s.busy;re.onclick=()=>load(k);link(b,'Open tracker',T[k].url,c.many);
+  if(s.err){const n=mk('p',why(s.err),p);n.className='note';n.setAttribute('role','status')}
+  if(!s.rows){if(!s.err)mk('p','Reading your tracker. If Claude asks, choose Allow.',p).className='note';return}
+  const ul=mk('ul','',p);ul.className='stages';for(const g of c.stages){const li=mk('li','',ul);mk('b',String(s.rows.filter(r=>r.stage===g).length),li);li.append(g)}
+  const todo=s.rows.filter(r=>r.rank<9),list=s.all?s.rows:todo.slice(0,10);
+  mk('p',`${s.all?`All ${s.rows.length} ${s.rows.length===1?c.one:c.many}`:`Showing ${list.length} of ${todo.length} that need you, most urgent first`}. Updated ${s.at}.`,p).className='note';
+  if(!list.length)mk('p','Nothing needs you right now.',p);
+  const ol=mk('ul','',p);ol.style.marginTop='14px';
+  for(const r of list){const li=mk('li','',ol);li.className='lead';const x={};x.head=x.body=mk('div','',li);mk('b',r.name,x.head);
+   const a=document.createElement('div');a.className='acts';const t=document.createElement('p');t.className='do'+(r.due?' due':'');t.textContent=r.todo;
+   const kids=[];const n=x.head.childNodes.length;c.row(r,x,a);x.head.insertBefore(t,x.head.childNodes[n+1]||null);li.append(a)}
+  const m=mk('div','',p);m.className='more';
+  if(s.rows.length>list.length||s.all){const q=mk('button',s.all?'Show only today':`Show all ${s.rows.length}`,m);q.type='button';q.className='plain';q.onclick=()=>{s.all=!s.all;draw(k)}}
+  const f=mk('button','Edit the full tracker here',m);f.type='button';f.className='plain';
+  f.onclick=async()=>{f.hidden=true;const box=mk('div','',p);box.className='live';box.title=T[k].sheet;link(box,'Open tracker',T[k].url,c.many);
+   try{embed??=await window.claude.use('embed');await embed.render(box,{server:'Artifacts',tool:'render_artifact',theme:'light',input:{slug:T[k].url}})}catch(e){}};
+ }
+ async function load(k){const s=state[k];if(s.busy)return;s.busy=true;s.err=null;draw(k);
+  try{s.rows=await CFG[k].get();s.at=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+   $('n-'+k).textContent=s.rows.length;$('n-'+k).hidden=false;$('s-'+k).textContent=CFG[k].sum(s.rows)}
+  catch(e){s.err=e||{};if(/needs_reauth|not_connected|policy|approval|manifest/.test(e?.code))s.rows=null}
+  s.busy=false;draw(k)}
+ const show=k=>{for(const x in T){$('p-'+x).hidden=x!==k;$('c-'+x).setAttribute('aria-expanded',x===k)}};
+ for(const k in T){const c=$('c-'+k);c.setAttribute('role','button');c.setAttribute('aria-controls','p-'+k);c.removeAttribute('target');$('g-'+k).textContent=k==='leads'?'See today\'s leads':'See today\'s jobs';
+  c.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();show(k);$('p-'+k).scrollIntoView({behavior:'smooth',block:'start'})});
+  c.addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();c.click()}})}
+ show(location.hash==='#jobs'?'jobs':'leads');
+ await load('leads');load('jobs');
+})();
 </script>
 </body>
 </html>
